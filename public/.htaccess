@@ -1,0 +1,10 @@
+# Apache : toute URL qui n'est pas un fichier réel passe par le front controller.
+# (DDEV utilise nginx, qui fait l'équivalent nativement avec try_files.)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+Options -Indexes
