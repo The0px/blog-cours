@@ -1,0 +1,706 @@
+/*
+ * Back-office, style « registre sobre » : aucune couleur dans la navigation, le prune du blog réservé
+ * à l'action principale et au focus, les statuts en petits points. Les couleurs et les champs viennent de base.css.
+ * Grille : barre latérale de 15rem + zone de travail fluide plafonnée à 72rem ; une colonne sous 56rem.
+ */
+
+.admin {
+    --ground: var(--surface);
+    --card: var(--bg);
+    --pill: #e8e4e7;
+    --rule: var(--line);
+
+    background: var(--ground);
+    font-size: 0.9375rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .admin {
+        --ground: var(--bg);
+        --card: var(--surface);
+        --pill: #2a252c;
+    }
+}
+
+/* Coquille : barre latérale posée sur le fond, sans barre du haut */
+
+.admin-shell {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    min-height: 100dvh;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    height: 100dvh;
+    padding: 1.75rem 0.75rem 1.25rem;
+    border-right: 1px solid var(--rule);
+}
+
+.sidebar__brand {
+    display: grid;
+    padding-inline: 0.75rem;
+}
+
+.sidebar__brand span {
+    color: var(--muted);
+    font-size: 0.8125rem;
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 2px;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius);
+    color: var(--muted);
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.sidebar nav a:hover {
+    color: var(--ink);
+}
+
+.sidebar nav a[aria-current="page"] {
+    background: var(--pill);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.sidebar__account {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding: 1rem 0.75rem 0;
+    border-top: 1px solid var(--rule);
+    font-size: 0.875rem;
+}
+
+.sidebar__account a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.sidebar__account a:hover {
+    color: var(--ink);
+}
+
+.sidebar__account .link-button {
+    justify-self: start;
+}
+
+.admin-main {
+    width: 100%;
+    max-width: 72rem;
+    padding: 2.25rem clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+@media (max-width: 56rem) {
+    .admin-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.5rem;
+        height: auto;
+        padding: 0.75rem 1rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .sidebar__brand {
+        padding: 0;
+    }
+
+    /* Les rubriques défilent sur leur propre ligne plutôt que de s'empiler. */
+    .sidebar nav {
+        display: flex;
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .sidebar nav a {
+        white-space: nowrap;
+    }
+
+    .sidebar__account {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        margin: 0 0 0 auto;
+        padding: 0;
+        border: 0;
+    }
+
+    .sidebar__account span {
+        display: none;
+    }
+}
+
+/* Titre de page */
+
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.page-head h1 {
+    font-size: 1.5rem;
+    font-weight: 650;
+}
+
+.page-head p {
+    margin-top: 0.25rem;
+    color: var(--muted);
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.back:hover {
+    color: var(--ink);
+}
+
+.section-head {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+/* Boutons secondaires et tailles */
+
+.button--secondary {
+    border-color: var(--pill);
+    background: var(--pill);
+    color: var(--ink);
+}
+
+.button--danger {
+    border-color: var(--pill);
+    background: var(--pill);
+    color: var(--danger);
+}
+
+.button--small {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8125rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem;
+}
+
+/* Chiffres clés : un seul bloc découpé par des filets */
+
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    gap: 1px;
+    margin: 0 0 2rem;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--rule);
+}
+
+.kpi {
+    display: grid;
+    gap: 0.15rem;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+}
+
+.kpi dt {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.kpi dd {
+    margin: 0;
+}
+
+.kpi__value {
+    font-size: 1.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.kpi__note {
+    color: var(--muted);
+    font-size: 0.8125rem;
+}
+
+/* Tableau de bord : colonne principale + colonne latérale */
+
+.overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 72rem) {
+    .overview {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.card {
+    padding: 0.25rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--card);
+}
+
+.rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rows > li {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 0.85rem;
+}
+
+.rows > li + li {
+    border-top: 1px solid var(--rule);
+}
+
+.rows > .row-split {
+    display: flex;
+}
+
+.rows a {
+    text-decoration: none;
+}
+
+.rows a:hover {
+    text-decoration: underline;
+}
+
+.row-split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+.card__more {
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--rule);
+}
+
+.card__empty {
+    padding-block: 1rem;
+    color: var(--muted);
+}
+
+/* Onglets soulignés (filtres de la modération) */
+
+.tabs {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--rule);
+}
+
+.tabs a {
+    position: relative;
+    padding-block: 0.5rem 0.625rem;
+    margin-bottom: -1px;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 150ms ease, border-color 150ms ease;
+}
+
+.tabs a:hover {
+    color: var(--ink);
+}
+
+.tabs a[aria-current="page"] {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* Trait à part du lien : c'est lui seul qui glisse d'un onglet à l'autre au changement de page. */
+.tabs__line {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--ink);
+}
+
+.tabs .count {
+    margin-left: 0.3rem;
+    color: var(--muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Tableaux : posés sur le fond, filets entre les lignes, chiffres à droite */
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th {
+    padding: 0 0.75rem 0.5rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-align: left;
+}
+
+.table td {
+    padding: 0.75rem;
+    border-top: 1px solid var(--rule);
+    vertical-align: middle;
+}
+
+/* Admin : du retour d'interaction uniquement, pas d'entrée animée sur un écran de travail. */
+.table tbody tr {
+    transition: background-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .table tbody tr:hover {
+        background: color-mix(in srgb, var(--ink) 3%, transparent);
+    }
+}
+
+.table :is(th, td):first-child {
+    padding-left: 0;
+}
+
+.table :is(th, td):last-child {
+    padding-right: 0;
+}
+
+.table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.table .end {
+    text-align: right;
+}
+
+.table .actions {
+    flex-wrap: nowrap;
+}
+
+.table .title {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.table .title:hover {
+    text-decoration: underline;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* Sur téléphone, chaque ligne devient une fiche : identité d'abord, détails en gris dessous. */
+@media (max-width: 40rem) {
+    .table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .table,
+    .table tbody,
+    .table tr,
+    .table td {
+        display: block;
+    }
+
+    .table tr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1rem;
+        padding-block: 0.9rem;
+        border-top: 1px solid var(--rule);
+    }
+
+    .table td {
+        padding: 0;
+        border: 0;
+        color: var(--muted);
+        font-size: 0.8125rem;
+    }
+
+    .table td:first-child {
+        width: 100%;
+        color: var(--ink);
+        font-size: 0.9375rem;
+    }
+
+    .table td.end,
+    .table td.num {
+        text-align: left;
+    }
+
+    .table td.end {
+        width: 100%;
+    }
+
+    .table .actions {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}
+
+/* Statuts : un point de couleur et le mot, la couleur ne porte jamais seule l'information */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+}
+
+.status::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+.status--success::before {
+    background: var(--success);
+}
+
+.status--warning::before {
+    background: var(--warning);
+}
+
+.status--danger::before {
+    background: var(--danger);
+}
+
+.status--muted::before {
+    border: 1.5px solid var(--muted);
+    background: transparent;
+}
+
+/* Formulaires */
+
+.inline-field {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.inline-field :is(input, select) {
+    flex: 1;
+    min-width: 0;
+    padding: 0.4rem 0.6rem;
+    background: var(--card);
+}
+
+.add-form {
+    display: grid;
+    gap: 0.35rem;
+    max-width: 30rem;
+    margin-bottom: 2rem;
+}
+
+.add-form label {
+    font-weight: 600;
+}
+
+.editor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 64rem) {
+    .editor {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.panel {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--card);
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.check label {
+    font-weight: 400;
+}
+
+.cover-preview {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--ground);
+}
+
+.comment-text {
+    max-width: 34rem;
+    white-space: pre-line;
+}
+
+/*
+ * Repères qui glissent entre deux pages (transition de vue, base.css), comme l'indicateur d'onglet de music-library-api :
+ * la rubrique active du menu et le trait des onglets partent de l'ancienne place au lieu d'apparaître d'un coup.
+ * Le menu seulement sur ordinateur : en ligne, ses liens n'ont pas la même largeur et le texte serait étiré.
+ */
+@media (min-width: 56.0625rem) {
+    .sidebar nav a[aria-current="page"] {
+        view-transition-name: nav-current;
+    }
+}
+
+.tabs__line {
+    view-transition-name: tab-current;
+}
+
+::view-transition-group(nav-current),
+::view-transition-group(tab-current) {
+    animation-duration: 260ms;
+    animation-timing-function: var(--ease-in-out);
+}
+
+/*
+ * Messages flash en toast (admin.js les sort de la page), repris des toasts de music-library-api et d'app-ref :
+ * pastille sombre dans les deux thèmes, statut en point de couleur comme dans les tableaux.
+ */
+.toast-stack {
+    position: fixed;
+    top: 0.75rem;
+    right: 1rem;
+    left: 1rem;
+    z-index: 10;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.toast {
+    --dot: #a49ea8;
+
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: min(100%, 28rem);
+    padding: 0.45rem 0.45rem 0.45rem 0.9rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 999px;
+    background: #17141a;
+    color: #f1eef2;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    pointer-events: auto;
+    animation: fade 200ms ease both;
+}
+
+.toast::before {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--dot);
+}
+
+.toast--success {
+    --dot: #6fcf8a;
+}
+
+.toast--warning {
+    --dot: #e6b34d;
+}
+
+.toast--danger {
+    --dot: #f07c7c;
+}
+
+.toast__close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: rgb(255 255 255 / 0.6);
+    font: inherit;
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.toast__close:hover {
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+}
+
+/* admin.js retire le toast au bout de la même durée (TOAST_EXIT_MS). */
+.toast--leaving {
+    animation: fade 200ms ease reverse forwards;
+}
