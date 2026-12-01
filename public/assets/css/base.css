@@ -1,0 +1,295 @@
+/* Socle commun au front-office et au back-office : CSS 100 % natif, thème clair ou sombre selon le système. */
+
+:root {
+    color-scheme: light dark;
+
+    --bg: #ffffff;
+    --surface: #f4f2f3;
+    --ink: #17141a;
+    --muted: #5f5a63;
+    --line: #e4e0e3;
+    --accent: #8a1c5c;
+    --success: #2f7d45;
+    --warning: #9a6200;
+    --danger: #b42828;
+
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --container: 46rem;
+    --margin: clamp(1rem, 4vw, 2rem);
+    --radius: 6px;
+    /* Courbe d'aller-retour de music-library-api, pour les repères qui glissent d'une page à l'autre. */
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+    accent-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #121014;
+        --surface: #1c191e;
+        --ink: #f1eef2;
+        --muted: #a49ea8;
+        --line: #2d2830;
+        --accent: #f08fc2;
+        --success: #6fcf8a;
+        --warning: #e6b34d;
+        --danger: #f07c7c;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.container {
+    width: min(100% - 2 * var(--margin), var(--container));
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: absolute;
+    top: -3rem;
+    left: var(--margin);
+    padding: 0.5rem 1rem;
+    background: var(--ink);
+    color: var(--bg);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+.meta {
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.empty {
+    color: var(--muted);
+}
+
+/* Boutons */
+
+.button {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--bg);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+.button:hover {
+    opacity: 0.9;
+}
+
+.link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    cursor: pointer;
+    transition: color 150ms ease;
+}
+
+.link-button:hover {
+    color: var(--ink);
+}
+
+.inline-form {
+    display: inline;
+}
+
+/* Messages flash et erreurs de formulaire */
+
+.alert {
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--muted);
+    border-radius: 4px;
+    background: var(--surface);
+}
+
+.alert--success {
+    border-color: var(--success);
+}
+
+.alert--warning {
+    border-color: var(--warning);
+}
+
+.alert--danger {
+    border-color: var(--danger);
+}
+
+/* Champs de formulaire */
+
+.field {
+    display: grid;
+    gap: 0.35rem;
+    width: 100%;
+}
+
+.field label {
+    font-weight: 600;
+    font-size: 0.9375rem;
+}
+
+.field input:not([type="checkbox"]),
+.field select,
+.field textarea,
+.inline-field :is(input, select) {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    transition: border-color 150ms ease;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+:is(.field, .inline-field) :is(input, select, textarea):focus-visible {
+    outline-offset: 0;
+    border-color: var(--accent);
+}
+
+.field [aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+.field__help {
+    color: var(--muted);
+    font-size: 0.8125rem;
+}
+
+.field__error {
+    color: var(--danger);
+    font-size: 0.875rem;
+}
+
+.wordmark {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/*
+ * Skeleton : bloc gris parcouru d'un reflet tant que l'image posée dessus n'est pas chargée.
+ * L'image recouvre le reflet dès qu'elle s'affiche : aucun JavaScript, et rien ne reste masqué si elle échoue.
+ */
+.skeleton {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.skeleton::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 6%, transparent), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton > img {
+    display: block;
+}
+
+@keyframes shimmer {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* Seules animations : des fondus courts. Pas d'échelle ni d'entrée échelonnée, qui font effet de démo. */
+
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+}
+
+.alert {
+    animation: fade 200ms ease both;
+}
+
+/* Changement de page : fondu court du contenu ; l'admin y nomme ses repères qui glissent (admin.css). */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 180ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton::before {
+        animation: none;
+        opacity: 0;
+    }
+}

@@ -1,0 +1,24 @@
+# Secrets
+/config/database.php
+.env
+.env.*
+!.env.example
+
+# Fichiers uploadés (on garde le dossier)
+/public/assets/uploads/*
+!/public/assets/uploads/.gitkeep
+# Images des articles de démonstration (versionnées)
+!/public/assets/uploads/fixtures/
+
+# Dépendances / outils
+/vendor/
+/node_modules/
+
+# Système / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+.ddev/
+AGENTS.md
