@@ -1,0 +1,277 @@
+/* Front-office : une colonne, une couleur d'accent. Le socle commun (couleurs, boutons, champs) est dans base.css. */
+
+/* En-tête et pied de page */
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    min-height: 4rem;
+    padding-block: 0.75rem;
+}
+
+.site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+}
+
+.site-header nav a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+    color: var(--ink);
+}
+
+.site-header nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+}
+
+main {
+    flex: 1;
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+.site-footer {
+    padding-block: 2rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.credits {
+    margin-top: 0.75rem;
+}
+
+.credits summary {
+    cursor: pointer;
+}
+
+.credits ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.25rem;
+}
+
+/* Accueil */
+
+.intro {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.intro h1 {
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+}
+
+.intro p {
+    max-width: 38rem;
+    color: var(--muted);
+    font-size: 1.1875rem;
+}
+
+.section-title {
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+}
+
+.article-list {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.article-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.article-item__media {
+    border-radius: 6px;
+}
+
+.article-item img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.article-item__body {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.article-item h3 {
+    font-size: 1.375rem;
+}
+
+.article-item h3 a {
+    text-decoration: none;
+}
+
+/* Toute la ligne est cliquable, le lien du titre reste le seul élément focalisable. */
+.article-item h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.article-item:hover h3 a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+}
+
+.article-item__body > p:last-child {
+    color: var(--muted);
+}
+
+@media (max-width: 36rem) {
+    .article-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+}
+
+/* Article */
+
+.post__header {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.back-link {
+    justify-self: start;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--ink);
+}
+
+.post h1 {
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 2.75rem);
+}
+
+.post__cover {
+    aspect-ratio: 16 / 9;
+    margin-bottom: 2rem;
+    border-radius: 6px;
+}
+
+.post__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.prose {
+    display: grid;
+    gap: 1.1em;
+    max-width: 65ch;
+}
+
+.prose .lead {
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+.comments {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 1.5rem;
+}
+
+.comments h2 {
+    font-size: 1.25rem;
+}
+
+.comments .count {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.comment-list {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.comment {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.comment__body {
+    max-width: 65ch;
+    white-space: pre-line;
+}
+
+.comment-form {
+    margin-top: 0.5rem;
+}
+
+.comment-login {
+    color: var(--muted);
+}
+
+.comment-login a {
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+}
+
+/* Connexion */
+
+.auth {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 24rem;
+}
+
+.auth h1 {
+    font-size: 2rem;
+}
+
+.form {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+}
+
+/* Pages d'erreur */
+
+.not-found {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    padding-block: 3rem;
+}
+
+.not-found h1 {
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 2.75rem);
+}
